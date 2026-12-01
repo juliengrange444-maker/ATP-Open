@@ -263,7 +263,7 @@ function lgFill(r){lgRole(r)}
 function lgPw(b){var i=$('lp');i.type=i.type=='password'?'text':'password';b.textContent=i.type=='password'?'Afficher':'Masquer'}
 function login(ev){if(ev)ev.preventDefault();var e=$('le').value.trim().toLowerCase(),p=$('lp').value,r=null;
 for(var k in DEMO)if(DEMO[k].e==e&&DEMO[k].pw==p)r=k;
-if(!e||!p){LG.err='Veuillez saisir votre e-mail et votre mot de passe.'}else if(!r){LG.err='Identifiants incorrects. Utilisez l’un des comptes de démonstration ci-dessous.'}
+if(!e||!p){LG.err='Veuillez saisir votre e-mail et votre mot de passe.'}else if(!r){LG.err='Identifiants incorrects. E-Mail ou Mot de passe incorrect.'}
 if(!r){var x=$('lerr');if(x)x.textContent=LG.err;return false}
 try{localStorage.setItem('atp_sess',r)}catch(_){}enter(r);return false}
 function enter(r){U.role=r;U.mday=1;document.body.className=r;U.page='overview';U.tab='attente';U.modal=null;$('login').style.display='none';$('app').style.display='';$('bn').style.display='';r_();scrollTo(0,0)}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATP Open – Tournament Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f4;--card:#fff;--ink:#27382f;--mut:#7b867f;--line:#e8ebe6;--dark:#2f4a3b;--soft:#e8eee0;--lime:#d8e8a0;--green:#8fa878;--orange:#d9a074;--violet:#9b9bc9;--amber:#f6ead6;--amberink:#a8742a;--ok:#e8eee0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111815;--card:#1a2420;--ink:#e6eee8;--mut:#93a39a;--line:#2a3730;--dark:#3d6350;--soft:#253229;--amber:#3a3120;--amberink:#e0b46a;--ok:#253229}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111815;--card:#1a2420;--ink:#e6eee8;--mut:#93a39a;--line:#2a3730;--dark:#3d6350;--soft:#253229;--amber:#3a3120;--amberink:#e0b46a;--ok:#253229}
+*{box-sizing:border-box}html,body{margin:0;height:100%}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,input{font:inherit;color:inherit}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{display:flex;min-height:100%}
+aside{display:none;width:236px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:18px 14px;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+#right{flex:1;min-width:0}
+#top{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.bc{color:var(--mut);font-size:14px}.bc b{color:var(--ink);font-weight:500}
+.tr{display:flex;align-items:center;gap:12px}
+.vue{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:4px 6px 4px 10px;font-size:13px;color:var(--mut)}
+.vue select{border:0;background:var(--soft);border-radius:6px;padding:6px;font-size:14px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.bell{position:relative;border:0;background:none;cursor:pointer}.bell:after{content:"";position:absolute;top:-2px;right:-2px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+main{padding:22px 16px 100px;max-width:1240px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.eyebrow:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:8px}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:30px;margin:6px 0 6px;font-weight:600;letter-spacing:-.01em}
+.sub{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;background:var(--dark);color:#fff;border-radius:10px;padding:11px 18px;font-weight:500;cursor:pointer}
+.btn.out{background:var(--card);color:var(--ink);border-color:var(--line)}.btn.red{background:var(--card);color:#b5513f;border-color:#efd3cc}
+.btn.sm{padding:9px 14px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+.pad{padding:18px}
+.hero{background:var(--dark);color:#fff;border-radius:16px;padding:28px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero svg.court{position:absolute;right:-20px;top:-10px;width:380px;height:260px;stroke:#9fb59a;opacity:.7;stroke-width:1.4}
+.hero h2{font-size:28px;line-height:1.3;margin:14px 0;font-weight:500;position:relative}
+.hero .chip{display:inline-flex;gap:8px;align-items:center;border:1px solid #6d8a78;border-radius:99px;padding:5px 12px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;position:relative}
+.hero a{color:var(--lime);cursor:pointer;position:relative}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.stats .card{margin:0;padding:16px}
+.stats .big{font-size:30px;font-weight:600;margin:8px 0 2px}
+.ico{width:38px;height:38px;border-radius:10px;background:var(--soft);display:grid;place-items:center}
+.two{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:1100px){.two{grid-template-columns:1.8fr 1fr}}
+.days{display:flex;gap:4px;background:var(--bg);border-radius:12px;padding:6px;margin:14px 18px}
+.days button{flex:1;border:0;background:none;border-radius:8px;padding:9px 2px;cursor:pointer;color:var(--mut);font-size:13px}
+.days button b{display:block;font-size:17px;color:inherit}.days button.on{background:var(--dark);color:#fff}
+.act{display:flex;gap:16px;align-items:center;padding:16px 18px;border-top:1px solid var(--line)}
+.act .t{width:56px;flex:none;font-weight:500}.act .t small{display:block;color:var(--mut);font-weight:400}
+.act .bar{width:4px;align-self:stretch;border-radius:3px}
+.act .m{flex:1;min-width:0}.act .m div{display:flex;gap:14px;color:var(--mut);font-size:13px;margin-top:4px;flex-wrap:wrap}.act .m span{display:inline-flex;gap:5px;align-items:center}.act .m svg{width:13px;height:13px}
+.mut{color:var(--mut)}.sm{font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;background:var(--ok)}
+.tag.w{background:var(--amber);color:var(--amberink)}.tag.r{background:#f6dcd6;color:#a8432f}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;cursor:pointer}
+.tabs button.on{background:var(--dark);color:#fff}.tabs i{font-style:normal;background:var(--soft);color:var(--ink);border-radius:5px;padding:1px 7px;font-size:12px;margin-left:6px}
+.banner{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px;margin-bottom:16px}
+.pl{display:flex;gap:14px;align-items:center;padding:16px 18px;border-top:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.pc{padding:22px}.pc .av{width:44px;height:44px;margin-bottom:14px}.pc h3{margin:0 0 4px;font-size:19px;font-weight:500}
+.pc .lk{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;display:flex;justify-content:space-between;cursor:pointer;color:var(--dark);font-weight:500;background:none;border-left:0;border-right:0;border-bottom:0;width:100%}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green)}.dot.w{background:#d4a45a}
+.foot{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:18px;flex-wrap:wrap;gap:6px}
+.link{display:block;text-align:center;padding:16px;border:0;border-top:1px solid var(--line);background:none;width:100%;cursor:pointer;color:var(--dark)}
+.help{background:var(--soft);border-radius:14px;padding:16px;margin-top:auto;font-size:14px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px;border-radius:10px;cursor:pointer;color:var(--mut);text-align:left;font-size:15px}
+.nav button.on{background:var(--soft);color:var(--ink);font-weight:500}.nav em{margin-left:auto;font-style:normal;font-size:12px;background:var(--soft);padding:1px 7px;border-radius:5px}.nav em.w{background:var(--amber);color:var(--amberink)}
+.logo{display:flex;gap:10px;align-items:center;margin-bottom:16px}.logo i{width:38px;height:38px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-style:normal}.logo b{font-size:22px;letter-spacing:-.02em;display:block;line-height:1}.logo small{font-size:9px;letter-spacing:.3em;color:var(--mut)}
+.ed{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center;margin-bottom:18px}.ed span{margin-left:auto;background:var(--soft);padding:3px 8px;border-radius:6px;font-size:12px}
+.sec{font-size:12px;letter-spacing:.14em;color:var(--mut);margin:0 6px 10px;text-transform:uppercase}
+.me{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+#bn{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+#bn button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--mut);padding:4px 0;cursor:pointer;position:relative}
+#bn button.on{color:var(--dark);font-weight:700}
+@media(max-width:600px){.hide-sm{display:none}#top .tag{display:none}}
+.dark #bn button.on{color:var(--lime)}
+@media(min-width:900px){aside{display:flex}#bn{display:none}#top{padding:0 28px}main{padding:34px 32px 40px}.ph{margin-bottom:24px}}
+.ov{position:fixed;inset:0;background:rgba(20,30,25,.5);display:grid;place-items:center;z-index:20;padding:16px}
+.md{background:var(--card);border-radius:16px;padding:22px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+.md label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+.md input,.md select{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px}
+.md textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px;min-height:90px;resize:vertical}
+.meal{padding:16px 18px;border-top:1px solid var(--line)}
+.mk{display:inline-block;background:var(--soft);border-radius:6px;padding:2px 8px;font-size:13px;font-weight:600;margin-right:6px}
+.dish{margin:10px 0 6px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px}.dish li:before{content:"•";color:var(--green);margin-right:6px}
+.als{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}.al{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mut)}.al.hit{background:#f6dcd6;border-color:#f0c9c0;color:#a8432f;font-weight:600}
+.note{display:flex;gap:8px;align-items:flex-start;border-radius:10px;padding:9px 12px;margin-top:10px;font-size:13px;background:var(--ok)}.note svg{width:15px;height:15px;margin-top:1px}.note.r{background:#f6dcd6;color:#a8432f}.note.w{background:var(--amber);color:var(--amberink)}
+.ul{list-style:none;padding:0;margin:4px 0 0}.ul li{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:14px}.ul svg{width:15px;height:15px;margin-top:2px;color:var(--green)}.ul.x svg{color:#b5513f}
+.hs{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:16px 0 6px;font-weight:600}
+.quote{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
+.rp{display:flex;flex-direction:column;gap:8px;min-width:260px}.rp input{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 10px;font-size:14px}
+.pc .hd{border-top:1px solid var(--line);margin-top:14px}
+#mobcook{display:none}
+@media(max-width:899px){.desk-only{display:none!important}body.cook #mobcook{display:flex;position:fixed;inset:0;z-index:30;background:var(--bg);align-items:center;justify-content:center;padding:24px;text-align:center}#mobcook>div{max-width:360px}#mobcook .e{font-size:44px}#mobcook h2{font-size:22px;margin:12px 0 8px;font-weight:600}#mobcook p{color:var(--mut);margin:0 0 20px}}
+@media(min-width:900px){.roles{grid-template-columns:repeat(3,1fr)}.lg-card{max-width:520px}}
+.lo-out{background:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}.lo-out:hover{color:var(--ink)}.lo-out svg{width:15px;height:15px}
+#login{min-height:100%;display:flex;flex-direction:column;background:var(--bg)}
+.lg-hero{background:var(--dark);color:#fff;padding:26px 22px 30px;position:relative;overflow:hidden}
+.lg-hero svg.court{position:absolute;right:-90px;top:-30px;width:380px;height:260px;stroke:#9fb59a;opacity:.45;stroke-width:1.4}
+.lg-hero .logo b{color:#fff}.lg-hero .logo small{color:#b9c8bf}
+.lg-hero h2{font-size:26px;line-height:1.25;margin:26px 0 8px;font-weight:500;position:relative;letter-spacing:-.01em}
+.lg-hero p{color:#c5d3ca;margin:0;position:relative;max-width:420px}
+.lg-hero .chip{display:inline-flex;gap:8px;align-items:center;border:1px solid #6d8a78;border-radius:99px;padding:5px 12px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;position:relative}
+.lg-feat{display:none;position:relative;margin-top:34px;gap:12px;flex-direction:column}
+.lg-feat div{display:flex;gap:12px;align-items:center;color:#dfe8e2}.lg-feat span{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.lg-body{flex:1;display:flex;justify-content:center;padding:24px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+.lg-card{width:100%;max-width:440px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:-34px;position:relative;box-shadow:0 10px 30px rgba(20,40,30,.06)}
+.lg-card h1{font-size:24px;margin:6px 0 4px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 6px}
+.roles button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:14px 12px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,background .15s}
+.roles button .ico{width:36px;height:36px}.roles button b{font-size:15px}.roles button small{color:var(--mut);font-size:12px;line-height:1.3}
+.roles button.on{border-color:var(--dark);background:var(--soft)}.roles button.on .ico{background:var(--dark);color:#fff}
+.lg-card label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
+.lg-card input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px;font-size:16px}
+.lg-card input:focus{outline:2px solid var(--green);outline-offset:-1px;border-color:transparent}
+.pw{position:relative}.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mut);cursor:pointer;font-size:13px;padding:6px}
+.lg-err{color:#b5513f;font-size:13px;margin-top:10px;min-height:18px}
+.lg-card .btn{width:100%;justify-content:center;margin-top:6px;padding:13px 18px}
+.demo{margin-top:18px;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13px}
+.demo button{display:flex;flex-wrap:wrap;gap:2px 10px;width:100%;justify-content:space-between;align-items:center;border:0;background:none;padding:6px 0;cursor:pointer;text-align:left;font-size:13px}
+.demo button span{color:var(--mut)}
+@media(min-width:900px){#login{flex-direction:row}.lg-hero{width:46%;max-width:620px;padding:40px 48px;display:flex;flex-direction:column}.lg-hero h2{font-size:38px;margin-top:auto}.lg-hero svg.court{width:520px;height:360px;right:-60px;top:auto;bottom:-40px;opacity:.55}.lg-feat{display:flex;margin-bottom:auto}.lg-body{align-items:center;padding:40px}.lg-card{margin-top:0;padding:34px}}
+</style>
+</head>
+<body>
+<div id="login" style="display:none"></div>
+<div id="app">
+<aside id="side"></aside>
+<div id="right"><div id="top"></div><main id="main"></main></div>
+</div>
+<nav id="bn"></nav>
+<div id="mobcook"><div><div class="e">💻</div><h2>Espace cuisinier disponible sur ordinateur</h2><p>Les menus, les fiches santé et les allergies des joueurs se consultent depuis un ordinateur.</p><button class="btn" onclick="logout()">Se déconnecter</button></div></div>
+<div id="ov"></div>
+<script>
+var IC={grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',cal:'M8 2v4M16 2v4M3 6h18v15H3zM3 10h18',act:'M14 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM11 12l-7 8',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 0 0 0-5M18 15c2 1 3 3 3 5',heart:'M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z',bell:'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',plus:'M12 5v14M5 12h14',pin:'M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',chev:'M9 6l6 6-6 6',check:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6L6 18',arr:'M5 12h14M13 6l6 6-6 6',out:'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10',meal:'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1-4 4-4 8h4',alert:'M12 3l10 18H2zM12 10v4M12 17.5v.01',chef:'M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 16 5a4 4 0 0 1 1 7.9V14zM7 14v6h10v-6',user:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6',board:'M4 4h16v12H4zM8 20h8M12 16v4M7 12l3-3 2 2 4-4'};
+function ic(n){return'<svg viewBox="0 0 24 24"><path d="'+IC[n]+'"/></svg>'}
+var DN=['Mar','Mer','Jeu','Ven','Sam','Dim','Lun'],COL={'Entraînement':'#8fa878','Préparation physique':'#8fa878','Match':'#d9a074','Récupération':'#9b9bc9'};
+var PL=[{n:'Lucas Martin',i:'LM',r:'ATP 42 · France',s:'Apte à jouer',t:'Bonne récupération. Aucun signalement.',al:['arachides'],alN:'Allergie sévère · trousse d’urgence auprès du staff médical',kc:'≈ 3 400 kcal / jour (jour de match)',rc:['Glucides complexes au repas pris 3 h avant le match','Collation légère (banane, compote) 1 h avant d’entrer sur le court','Protéines + glucides dans les 30 min suivant le match'],av:['Toute trace d’arachide (cuisiner à part)','Plats gras ou épicés avant le match']},{n:'Gabriel Dubois',i:'GD',r:'ATP 67 · France',s:'Vigilance',t:'Légère tension à l’épaule droite. Privilégier une séance légère.',al:['lactose'],alN:'Intolérance · inconfort digestif',kc:'≈ 2 900 kcal / jour (séance allégée)',rc:['Aliments anti-inflammatoires : poissons gras, curcuma, fruits rouges','Apport protéique renforcé pour la récupération musculaire','Hydratation régulière tout au long de la journée'],av:['Produits laitiers (préférer les alternatives végétales)','Sucres raffinés et fritures']},{n:'Matteo Rossi',i:'MR',r:'ATP 85 · Italie',s:'Apte à jouer',t:'Bilan physique satisfaisant. Hydratation à maintenir.',al:['crustacés'],alN:'Allergie modérée',kc:'≈ 3 100 kcal / jour',rc:['Hydratation renforcée : eau riche en minéraux, boisson d’effort','Fruits et légumes riches en eau (pastèque, concombre, agrumes)','Pincée de sel supplémentaire au repas qui suit l’effort'],av:['Crustacés et fruits de mer','Boissons sucrées en excès']}];
+var S0={acts:[{id:1,d:1,h:'09:00',ti:'Entraînement technique',ty:'Entraînement',lo:'Court n° 3',p:'Lucas Martin'},{id:2,d:1,h:'11:00',ti:'Préparation physique',ty:'Préparation physique',lo:'Salle de sport',p:'Gabriel Dubois'},{id:3,d:1,h:'14:00',ti:'Match · 1er tour',ty:'Match',lo:'Court central',p:'Lucas Martin'},{id:4,d:1,h:'16:30',ti:'Récupération & mobilité',ty:'Récupération',lo:'Espace bien-être',p:'Matteo Rossi'}],
+reqs:[{id:1,ti:'Travail du service',p:'Lucas Martin',ty:'Entraînement',d:2,h:'10:00',lo:'Court n° 2',st:'attente'},{id:2,ti:'Séance de récupération',p:'Gabriel Dubois',ty:'Récupération',d:2,h:'17:00',lo:'Espace bien-être',st:'attente'}],nid:20};
+var MK=[['Petit-déjeuner','07:30','Restaurant des joueurs'],['Déjeuner','12:30','Restaurant des joueurs'],['Collation','16:00','Lounge joueurs'],['Dîner','19:30','Restaurant des joueurs']],
+MV=[[[['Porridge d’avoine aux fruits rouges','Pain complet & miel','Yaourt grec'],['gluten','lactose']],[['Omelette aux herbes','Pain de seigle','Fromage blanc & granola aux noix'],['œufs','gluten','lactose','fruits à coque']],[['Pancakes à la banane','Compote sans sucre ajouté','Jus d’orange pressé'],['gluten','œufs','lactose']]],
+[[['Salade de quinoa & avocat','Poulet grillé, patate douce rôtie','Gratin de courgettes','Salade de fruits frais'],['lactose']],[['Velouté de carottes au gingembre','Pâtes complètes, saumon & brocolis','Panna cotta coco'],['gluten','poisson']],[['Taboulé libanais','Bœuf mijoté, riz basmati, haricots verts','Tarte aux pommes'],['gluten','œufs','lactose']]],
+[[['Barre céréales au beurre de cacahuète','Banane','Boisson d’effort'],['arachides','gluten']],[['Smoothie fruits rouges & lait d’amande','Galettes de riz'],['fruits à coque']],[['Yaourt nature & miel','Mélange de fruits secs'],['lactose','fruits à coque']]],
+[[['Soupe miso','Risotto aux crevettes & petits pois','Fromage blanc à la vanille'],['crustacés','soja','lactose']],[['Salade de lentilles','Dos de cabillaud, purée de patate douce','Crème au chocolat'],['poisson','lactose']],[['Minestrone','Poulet rôti au thym, pommes de terre','Riz au lait'],['gluten','lactose']]]];
+S0.meals=[];for(var d_=1;d_<=7;d_++)MK.forEach(function(k,j){var v=MV[j][(d_-1)%3];S0.meals.push({id:d_*10+j+1,d:d_,k:k[0],h:k[1],lo:k[2],m:v[0],al:v[1]})});
+S0.mreqs=[{id:1,p:'Gabriel Dubois',m:12,ty:'Allergie / intolérance',msg:'Est-il possible d’avoir le gratin de courgettes sans produits laitiers ?',st:'attente'},{id:2,p:'Lucas Martin',m:13,ty:'Remplacement d’un plat',msg:'Remplacer la barre au beurre de cacahuète (allergie).',st:'validée',rep:'Remplacée par une barre avoine & miel, préparée à part.'},{id:3,p:'Matteo Rossi',m:22,ty:'Quantité / portion',msg:'Une portion de pâtes plus généreuse avant l’entraînement de l’après-midi.',st:'attente'}];S0.mnid=10;
+var S=S0;try{var sv=localStorage.getItem('atp2');if(sv)S=JSON.parse(sv)}catch(e){}
+if(!S.meals){S.meals=S0.meals;S.mreqs=S0.mreqs;S.mnid=S0.mnid}
+function save(){try{localStorage.setItem('atp2',JSON.stringify(S))}catch(e){}}
+var U={role:'coach',page:'overview',day:1,mday:1,tab:'attente',modal:null},ME={coach:{n:'Thomas Laurent',i:'TL',r:'Entraîneur principal'},player:{n:'Lucas Martin',i:'LM',r:'Joueur · ATP 42'},cook:{n:'Camille Bernard',i:'CB',r:'Cheffe de cuisine'}};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function z(n){return n<10?'0'+n:''+n}
+function myActs(){return S.acts.filter(function(a){return U.role=='coach'||a.p=='Lucas Martin'}).sort(function(a,b){return a.d-b.d||a.h.localeCompare(b.h)})}
+function myReqs(){return S.reqs.filter(function(q){return U.role=='coach'||q.p=='Lucas Martin'})}
+function pend(){return myReqs().filter(function(q){return q.st=='attente'}).length}
+function NAV(){var c=U.role=='coach',a=myActs().length,p=pend();if(U.role=='cook')return[['overview','Vue d’ensemble','grid'],['menus','Menus du tournoi','meal'],['mreqs','Demandes repas','clock',pendM(),1],['chealth','Santé & allergies','heart']];return[['overview','Vue d’ensemble','grid'],['planning','Mon planning','cal'],['acts','Activités','act',a],['reqs',c?'Demandes des joueurs':'Mes demandes','clock',p,1]].concat(c?[['players','Mes joueurs','users'],['health','Fiches santé','heart']]:[['meals','Mes repas','meal',pendM(),1]])}
+function go(p){U.page=p;U.tab='attente';r_();scrollTo(0,0)}
+function setRole(r){U.role=r;U.page='overview';r_()}
+function setDay(d){U.day=d;r_()}
+function tab(t){U.tab=t;r_()}
+function head(t,sub,b){var c=U.role=='coach';if(b!==undefined)return'<div class="ph"><div><div class="eyebrow">Votre tournoi, votre tempo</div><h1>'+t+'</h1><div class="sub">'+sub+'</div></div>'+b+'</div>';return'<div class="ph"><div><div class="eyebrow">Votre tournoi, votre tempo</div><h1>'+t+'</h1><div class="sub">'+sub+'</div></div><button class="btn" onclick="openM(\'new\')">'+ic('plus')+(c?'Créer une activité':'Demander une activité')+'</button></div>'}
+function sub(){return U.role=='cook'?'Des assiettes adaptées à chaque joueur. Voici l’essentiel du service.':U.role=='coach'?'Une belle journée de tennis vous attend. Voici l’essentiel.':'Votre prochain point commence ici. Retrouvez votre programme.'}
+function actRow(a){return'<div class="act"><div class="t">'+a.h+'<small>1 h 00</small></div><div class="bar" style="background:'+COL[a.ty]+'"></div><div class="m"><b>'+esc(a.ti)+'</b><div><span>'+ic('pin')+esc(a.lo)+'</span><span>'+ic('users')+esc(a.p)+'</span></div></div><span class="mut">'+ic('chev')+'</span></div>'}
+function planCard(t){var l=myActs().filter(function(a){return a.d==U.day}),h='<div class="card"><div class="row pad" style="padding-bottom:0"><b style="font-size:17px">'+t+'</b><span class="mut">‹ &nbsp; décembre 2026 &nbsp; ›</span></div><div class="days">';
+for(var i=1;i<=7;i++)h+='<button class="'+(U.day==i?'on':'')+'" onclick="setDay('+i+')">'+DN[i-1]+'<b>'+i+'</b></button>';
+h+='</div><div class="row" style="padding:0 18px 12px"><span><b>'+(U.day==1?'Aujourd’hui':DN[U.day-1]+' '+U.day+' décembre')+'</b> <span class="mut sm">· '+l.length+' activité'+(l.length>1?'s':'')+'</span></span><span class="mut sm">Heure locale</span></div>';
+h+=l.length?l.map(actRow).join(''):'<div class="act mut" style="justify-content:center">Aucune activité ce jour-là.</div>';
+return h+'<button class="link" onclick="openM(\'new\')">Ajouter une activité →</button></div>'}
+function stat(l,v,s,w,i,col){return'<div class="card"><div class="row"><span class="mut">'+l+'</span><span class="ico" style="'+(col||'')+'">'+ic(i)+'</span></div><div class="big">'+v+'</div><div class="sm" style="'+(w?'color:#b2693a':'color:var(--mut)')+'">'+s+'</div></div>'}
+function plRow(p){return'<div class="pl"><span class="av" style="width:44px;height:44px">'+p.i+'</span><div style="flex:1"><b>'+p.n+'</b><div class="mut sm">'+p.r+'</div></div><span class="dot'+(p.s=='Vigilance'?' w':'')+'"></span><span class="mut">'+ic('chev')+'</span></div>'}
+var COURT='<svg class="court" viewBox="0 0 380 260"><g transform="rotate(18 190 130)"><rect x="40" y="40" width="300" height="180"/><path d="M40 75h300M40 185h300M190 75v110M40 130h300"/></g><path d="M262 0l-30 230" stroke="#dce890" stroke-width="3"/><circle cx="300" cy="22" r="9" fill="#d8e8a0" stroke="none"/></svg>';
+function overview(){if(U.role=='cook')return cookOverview();var c=U.role=='coach',h=head('Bonjour '+(c?'Thomas':'Lucas')+' ☀',sub());
+h+='<div class="hero"><span class="chip">● Le tournoi bat son plein</span><h2>Chaque détail compte.<br>Chaque point aussi.</h2><p style="color:#c5d3ca;position:relative">Gardez une longueur d’avance sur votre journée.</p><a onclick="go(\'planning\')">Voir mon programme →</a>'+COURT+'</div>';
+var t=myActs().filter(function(a){return a.d==1}).length,p=pend();
+h+='<div class="stats">'+(c?stat('Activités aujourd’hui',t,'Une journée bien remplie',0,'cal')+stat('Joueurs accompagnés','03','Dans votre équipe pour le tournoi',0,'users','background:#e4e9f0')+stat('Demandes à traiter',z(p),'À valider ou refuser dans l’onglet dédié',0,'clock','background:var(--amber)')+stat('Suivi santé','1 joueur','Un point de vigilance à consulter',1,'heart','background:#f4e6e1'):stat('Activités aujourd’hui',t,'Une journée bien remplie',0,'cal')+stat('Mon classement ATP','42','Objectif : le prochain palier',0,'users','background:#e4e9f0')+stat('Demandes en attente',z(p),'En attente de votre entraîneur',0,'clock','background:var(--amber)')+stat('Mon état de forme','96 %','Vous êtes prêt à jouer',1,'heart','background:#f4e6e1'))+'</div>';
+h+='<div class="two"><div>'+planCard('Mon planning')+'</div><div>';
+h+=c?'<div class="card"><div class="row pad"><b style="font-size:17px">Mes joueurs</b><a class="mut sm" style="cursor:pointer" onclick="go(\'players\')">Tout voir ↗</a></div>'+PL.map(plRow).join('')+'</div>':'<div class="card"><div class="row pad"><b style="font-size:17px">Mon équipe</b><span class="mut sm">Tout voir ↗</span></div><div class="pl"><span class="av" style="width:44px;height:44px">TL</span><div style="flex:1"><b>Thomas Laurent</b><div class="mut sm">Entraîneur principal</div></div><span class="dot"></span></div></div>'+nextMeal()+'<div class="card pad"><div class="row" style="justify-content:flex-start"><span class="ico" style="background:var(--amber)">'+ic('bell')+'</span><b style="font-size:17px">À ne pas manquer</b></div><p><b>Briefing du tournoi</b></p><p class="mut sm">Un point sur le programme et les informations clés de la journée.</p></div>';
+return h+'</div></div>'}
+function planning(){return head('Mon planning',sub())+planCard('Mon planning')}
+function acts(){return head('Activités',sub())+planCard('Toutes mes activités')}
+function reqs(){var c=U.role=='coach',l=myReqs(),n={attente:0,validée:0,refusée:0},h;l.forEach(function(q){n[q.st]++});
+var f=l.filter(function(q){return U.tab=='toutes'||q.st==U.tab});
+h=head(c?'Demandes des joueurs':'Mes demandes',sub())+'<div class="banner"><span>'+ic('clock')+'</span><div><b>'+n.attente+' demande'+(n.attente>1?'s':'')+' en attente '+(c?'de votre décision':'de validation')+'</b><div class="sm" style="margin-top:4px">'+(c?'Retrouvez ici toutes les demandes des joueurs. Une demande validée est automatiquement ajoutée à votre planning et à celui du joueur.':'Suivez ici la réponse de votre entraîneur. Seules les demandes validées sont ajoutées à votre planning ; une demande en attente ne réserve pas de créneau.')+'</div></div></div>';
+h+='<div class="tabs">'+[['attente','En attente',n.attente],['validée','Validées',n.validée],['refusée','Refusées',n.refusée],['toutes','Toutes',l.length]].map(function(a){return'<button class="'+(U.tab==a[0]?'on':'')+'" onclick="tab(\''+a[0]+'\')">'+a[1]+'<i>'+a[2]+'</i></button>'}).join('')+'</div>';
+h+='<div class="card"><div class="pad"><b style="font-size:17px">'+(c?'Demandes reçues des joueurs':'Suivi de mes demandes')+'</b><div class="mut sm">'+f.length+' demande'+(f.length>1?'s':'')+' affichée'+(f.length>1?'s':'')+' · Tous les jours du tournoi</div></div>';
+h+=f.length?f.map(function(q){var pl=PL.filter(function(p){return p.n==q.p})[0],tg=q.st=='attente'?'<span class="tag w">En attente</span>':q.st=='validée'?'<span class="tag">Validée</span>':'<span class="tag r">Refusée</span>';
+return'<div class="pl" style="align-items:flex-start;flex-wrap:wrap"><span class="av" style="width:44px;height:44px">'+pl.i+'</span><div style="flex:1;min-width:200px"><b style="font-size:16px">'+esc(q.ti)+'</b> '+tg+'<div class="mut" style="margin:3px 0 8px">'+(c?esc(q.p):'Demande à Thomas Laurent')+' · '+q.ty+'</div><div class="mut sm row" style="justify-content:flex-start;gap:14px;flex-wrap:wrap"><span>'+q.d+' décembre</span><span>'+q.h+'</span><span>'+esc(q.lo)+'</span></div><div class="mut sm" style="margin-top:10px">'+(q.st=='attente'?(c?'À vous de valider ou de refuser ce créneau.':'Votre entraîneur n’a pas encore répondu.'):q.st=='validée'?'Ajoutée au planning.':'Créneau refusé.')+'</div></div>'+(c&&q.st=='attente'?'<div class="row"><button class="btn red sm" onclick="dec('+q.id+',\'refusée\')">'+ic('x')+'Refuser</button><button class="btn sm" onclick="dec('+q.id+',\'validée\')">'+ic('check')+'Valider</button></div>':'')+'</div>'}).join(''):'<div class="pl mut" style="justify-content:center">Aucune demande.</div>';
+return h+'</div>'}
+function dec(id,s){S.reqs.forEach(function(q){if(q.id==id){q.st=s;if(s=='validée')S.acts.push({id:S.nid++,d:q.d,h:q.h,ti:q.ti,ty:q.ty,lo:q.lo,p:q.p})}});save();r_()}
+function players(health){var c=U.role=='coach';return head(health?'Fiches santé':'Mes joueurs',sub())+'<div class="card pad row" style="flex-wrap:wrap"><div><b style="font-size:17px">Mon équipe · 3 joueurs</b><div class="mut sm">Ajoutez un joueur pour le retrouver dans vos invitations aux activités.</div></div><button class="btn sm">'+ic('plus')+'Ajouter un joueur</button></div><div class="grid3">'+PL.map(function(p,i){return'<div class="card pc"><span class="av" style="'+(i==1?'background:#eadfd0':i==2?'background:#e4e4ee':'')+'">'+p.i+'</span><h3>'+p.n+'</h3><div class="mut sm">'+p.r+'</div><p><span class="tag'+(p.s=='Vigilance'?' w':'')+'">'+p.s+'</span></p><p class="mut" style="min-height:54px">'+p.t+'</p><button class="lk" onclick="openM(\'health\','+i+')">Consulter la fiche santé '+ic('arr')+'</button></div>'}).join('')+'</div>'}
+function openM(k,i){U.modal={k:k,i:i};mrender()}
+function closeM(){U.modal=null;mrender()}
+function mrender(){var m=U.modal,o=$('ov');if(!m){o.innerHTML='';return}var c=U.role=='coach',h;
+if(m.k=='health'){var p=PL[m.i];h='<h3 style="margin:0 0 6px">Fiche santé · '+p.n+'</h3><span class="tag'+(p.s=='Vigilance'?' w':'')+'">'+p.s+'</span><p>'+p.t+'</p>'+hdet(p)+'<div style="margin-top:18px"><button class="btn" onclick="closeM()">Fermer</button></div>'}
+else if(m.k=='mreq'){h='<h3 style="margin:0">Demande aux cuisiniers</h3><p class="mut sm" style="margin:6px 0 0">L’équipe cuisine reçoit votre demande et vous répond ici.</p><label>Repas concerné</label><select id="g1">'+S.meals.map(function(x){return'<option value="'+x.id+'"'+(x.id==m.i?' selected':'')+'>'+mLbl(x)+'</option>'}).join('')+'</select><label>Type de demande</label><select id="g2">'+['Remplacement d’un plat','Allergie / intolérance','Quantité / portion','Horaire','Autre'].map(function(k){return'<option>'+k+'</option>'}).join('')+'</select><label>Votre message</label><textarea id="g3" placeholder="Ex. : remplacer le dessert par un fruit frais"></textarea><div class="row" style="margin-top:18px"><button class="btn out" onclick="closeM()">Annuler</button><button class="btn" onclick="subM()">Envoyer la demande</button></div>'}
+else{h='<h3 style="margin:0">'+(c?'Créer une activité':'Demander une activité')+'</h3><label>Titre</label><input id="f1" placeholder="Travail du service"><label>Type</label><select id="f2">'+Object.keys(COL).map(function(k){return'<option>'+k+'</option>'}).join('')+'</select><label>Date</label><select id="f3">'+[1,2,3,4,5,6,7].map(function(n){return'<option value="'+n+'">'+DN[n-1]+' '+n+' décembre</option>'}).join('')+'</select><label>Heure</label><input id="f4" type="time" value="10:00"><label>Lieu</label><select id="f5">'+['Court n° 1','Court n° 2','Court n° 3','Court central','Salle de sport','Espace bien-être'].map(function(k){return'<option>'+k+'</option>'}).join('')+'</select>'+(c?'<label>Joueur</label><select id="f6">'+PL.map(function(p){return'<option>'+p.n+'</option>'}).join('')+'</select>':'')+'<div class="row" style="margin-top:18px"><button class="btn out" onclick="closeM()">Annuler</button><button class="btn" onclick="sub_()">'+(c?'Créer l’activité':'Envoyer la demande')+'</button></div>'}
+o.innerHTML='<div class="ov" onclick="if(event.target==this)closeM()"><div class="md">'+h+'</div></div>'}
+function sub_(){var t=$('f1').value.trim();if(!t){$('f1').focus();return}var o={ti:t,ty:$('f2').value,d:+$('f3').value,h:$('f4').value||'10:00',lo:$('f5').value,id:S.nid++};
+if(U.role=='coach'){o.p=$('f6').value;S.acts.push(o);U.day=o.d}else{o.p='Lucas Martin';o.st='attente';S.reqs.push(o)}save();U.modal=null;mrender();r_()}
+function r_(){var c=U.role=='coach',m=ME[U.role],nv=NAV(),cur=nv.filter(function(a){return a[0]==U.page})[0]||nv[0];
+$('side').innerHTML='<div class="logo"><i>🎾</i><div><b>ATP OPEN</b><small>TOURNAMENT MANAGER</small></div></div><div class="ed"><span class="dot"></span>Édition 2026<span>En cours</span></div><div class="sec">Espace '+(c?'entraîneur':U.role=='cook'?'cuisinier':'joueur')+'</div><div class="nav">'+nv.map(function(a){return'<button class="'+(U.page==a[0]?'on':'')+'" onclick="go(\''+a[0]+'\')">'+ic(a[2])+a[1]+(a[3]?'<em'+(a[4]?' class="w"':'')+'>'+a[3]+'</em>':'')+'</button>'}).join('')+'</div><div class="help"><b>Le tournoi, en un seul endroit.</b><p class="mut">Moins d’organisation.<br>Plus de jeu.</p><b>Besoin d’aide ? →</b></div><div class="me"><span class="av" style="width:44px;height:44px">'+m.i+'</span><div style="flex:1;min-width:0"><b>'+m.n+'</b><div class="mut sm">'+m.r+'</div></div><button class="lo-out" style="padding:7px" onclick="logout()" title="Se déconnecter">'+ic('out')+'</button></div>';
+$('top').innerHTML='<div class="bc">Mon espace &nbsp;›&nbsp; <b>'+(U.page=='overview'?'Vue d’ensemble':cur[1])+'</b></div><div class="tr"><span class="tag" style="padding:5px 12px">'+(c?'Espace entraîneur':U.role=='cook'?'Espace cuisinier':'Espace joueur')+'</span><button class="lo-out" onclick="logout()" title="Se déconnecter">'+ic('out')+'<span class="hide-sm">Déconnexion</span></button><button class="bell">'+ic('bell')+'</button><span class="av">'+m.i+'</span></div>';
+$('bn').innerHTML=nv.slice(0,5).map(function(a){return'<button class="'+(U.page==a[0]?'on':'')+'" onclick="go(\''+a[0]+'\')">'+ic(a[2])+(a[0]=='reqs'?'Demandes':a[1].replace('Vue d’ensemble','Accueil').replace('Mon planning','Planning').replace('Mes repas','Repas'))+'</button>'}).join('');
+var p=U.page;$('main').innerHTML=(p=='overview'?overview():p=='planning'?planning():p=='acts'?acts():p=='reqs'?reqs():p=='meals'?meals():p=='menus'?menus():p=='mreqs'?mreqsP():p=='chealth'?chealth():p=='players'?players(0):players(1))+'<div class="foot"><span>ATP Open 2026 · Le jeu commence par une bonne organisation.</span><span>● Maquette interactive · Données fictives, session locale</span></div>'}
+function myM(){return S.mreqs.filter(function(q){return U.role=='cook'||q.p=='Lucas Martin'})}
+function pendM(){return myM().filter(function(q){return q.st=='attente'}).length}
+function mById(id){return S.meals.filter(function(x){return x.id==id})[0]}
+function mLbl(x){return DN[x.d-1]+' '+x.d+' déc. · '+x.k+' ('+x.h+')'}
+function plBy(n){return PL.filter(function(p){return p.n==n})[0]}
+function stTag(st){return st=='attente'?'<span class="tag w">En attente</span>':st=='validée'?'<span class="tag">Validée</span>':'<span class="tag r">Refusée</span>'}
+function setMDay(d){U.mday=d;r_()}
+function dbar(cur,fn){var h='<div class="days">';for(var i=1;i<=7;i++)h+='<button class="'+(cur==i?'on':'')+'" onclick="'+fn+'('+i+')">'+DN[i-1]+'<b>'+i+'</b></button>';return h+'</div>'}
+function dlbl(d,n,w){return'<div class="row" style="padding:0 18px 12px"><span><b>'+(d==1?'Aujourd’hui':DN[d-1]+' '+d+' décembre')+'</b> <span class="mut sm">· '+n+' '+w+(n>1?'s':'')+'</span></span></div>'}
+function hit(p,m){return m.al.filter(function(a){return p.al.indexOf(a)>=0})}
+function alTags(m,p){return'<div class="als">'+m.al.map(function(a){return'<span class="al'+(p&&p.al.indexOf(a)>=0?' hit':'')+'">'+a+'</span>'}).join('')+'</div>'}
+function mealCard(m,mode){var pl=mode=='player',lu=PL[0],rq=S.mreqs.filter(function(q){return q.m==m.id&&(!pl||q.p==lu.n)}),ok=rq.filter(function(q){return q.st=='validée'}),pe=rq.filter(function(q){return q.st=='attente'});
+var h='<div class="meal"><div class="row" style="align-items:flex-start;flex-wrap:wrap"><div><span class="mk">'+m.h+'</span><b style="font-size:16px">'+m.k+'</b><div class="mut sm" style="margin-top:4px;display:flex;gap:5px;align-items:center">'+ic('pin')+m.lo+'</div></div>'+(pl?'<button class="btn out sm" onclick="openM(\'mreq\','+m.id+')">'+ic('chef')+'Demander une modification</button>':pe.length?'<a class="tag w" style="cursor:pointer" onclick="go(\'mreqs\')">'+pe.length+' demande'+(pe.length>1?'s':'')+' en attente</a>':'')+'</div><ul class="dish">'+m.m.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>'+alTags(m,pl?lu:null);
+if(pl){var x=hit(lu,m);if(x.length&&!ok.length)h+='<div class="note r">'+ic('alert')+'<span>Contient '+x.join(', ')+' : vous êtes concerné. Demandez une alternative aux cuisiniers.</span></div>';
+ok.forEach(function(q){h+='<div class="note">'+ic('check')+'<span><b>Adapté pour vous</b> · '+esc(q.rep||q.msg)+'</span></div>'});pe.forEach(function(q){h+='<div class="note w">'+ic('clock')+'<span>Demande en attente · '+esc(q.msg)+'</span></div>'})}
+else{PL.forEach(function(p){var x=hit(p,m);if(!x.length)return;var a=ok.filter(function(q){return q.p==p.n})[0];h+=a?'<div class="note">'+ic('check')+'<span><b>'+p.n+'</b> · '+x.join(', ')+' · adaptation prévue : '+esc(a.rep||a.msg)+'</span></div>':'<div class="note r">'+ic('alert')+'<span><b>'+p.n+'</b> · '+x.join(', ')+' · prévoir une alternative</span></div>'});
+ok.filter(function(q){return!hit(plBy(q.p),m).length}).forEach(function(q){h+='<div class="note">'+ic('check')+'<span><b>'+q.p+'</b> · '+esc(q.rep||q.msg)+'</span></div>'})}
+return h+'</div>'}
+function nextMeal(){var n=new Date(),hm=z(n.getHours())+':'+z(n.getMinutes()),m=S.meals.filter(function(x){return x.d==1&&x.h>hm})[0]||mById(21),x=hit(PL[0],m),ok=S.meals&&S.mreqs.some(function(q){return q.m==m.id&&q.p=='Lucas Martin'&&q.st=='validée'});
+return'<div class="card"><div class="row pad"><b style="font-size:17px">Prochain repas</b><a class="mut sm" style="cursor:pointer" onclick="go(\'meals\')">Mes repas ↗</a></div><div class="pl" style="align-items:flex-start"><span class="ico">'+ic('meal')+'</span><div style="flex:1"><b>'+m.k+' · '+(m.d==1?'aujourd’hui':DN[m.d-1]+' '+m.d)+' à '+m.h+'</b><div class="mut sm" style="margin-top:4px">'+m.m.map(esc).join(' · ')+'</div>'+(ok?'<div class="note">'+ic('check')+'<span>Adapté pour vous</span></div>':x.length?'<div class="note r">'+ic('alert')+'<span>Contient '+x.join(', ')+'</span></div>':'')+'</div></div></div>'}
+function hdet(p){return'<div class="hs">Allergies & intolérances</div><div class="als">'+(p.al.length?p.al.map(function(a){return'<span class="al hit">'+a+'</span>'}).join(''):'<span class="mut sm">Aucune</span>')+'</div><div class="mut sm" style="margin-top:6px">'+p.alN+'</div><div class="hs">Besoins énergétiques</div><div class="sm">'+p.kc+'</div><div class="hs">Recommandations</div><ul class="ul">'+p.rc.map(function(x){return'<li>'+ic('check')+x+'</li>'}).join('')+'</ul><div class="hs">À éviter</div><ul class="ul x">'+p.av.map(function(x){return'<li>'+ic('x')+x+'</li>'}).join('')+'</ul>'}
+function myMRow(q){var m=mById(q.m);return'<div class="pl" style="align-items:flex-start"><span class="ico">'+ic('meal')+'</span><div style="flex:1;min-width:0"><b>'+esc(q.ty)+'</b> '+stTag(q.st)+'<div class="mut sm" style="margin-top:3px">'+(m?mLbl(m):'')+'</div><div class="quote" style="margin-top:8px">« '+esc(q.msg)+' »</div>'+(q.rep?'<div class="note'+(q.st=='refusée'?' r':'')+'">'+ic('chef')+'<span><b>Réponse des cuisiniers</b> · '+esc(q.rep)+'</span></div>':q.st=='attente'?'<div class="mut sm" style="margin-top:8px">Les cuisiniers n’ont pas encore répondu.</div>':'')+'</div></div>'}
+function meals(){var lu=PL[0],l=S.meals.filter(function(x){return x.d==U.mday}),mine=myM().slice().reverse(),h=head('Mes repas','Vos repas du tournoi, préparés par l’équipe cuisine.','<button class="btn" onclick="openM(\'mreq\')">'+ic('chef')+'Demander une modification</button>');
+h+='<div class="banner"><span>'+ic('alert')+'</span><div><b>Allergie déclarée : '+lu.al.join(', ')+'</b><div class="sm" style="margin-top:4px">Les plats qui en contiennent sont signalés en rouge. Pour modifier un repas, envoyez une demande aux cuisiniers : une demande validée est adaptée pour vous au service concerné.</div></div></div>';
+h+='<div class="two"><div><div class="card"><div class="row pad" style="padding-bottom:0"><b style="font-size:17px">Repas à venir</b><span class="mut">décembre 2026</span></div>'+dbar(U.mday,'setMDay')+dlbl(U.mday,l.length,'repas').replace('repass','repas')+l.map(function(m){return mealCard(m,'player')}).join('')+'</div></div><div>';
+h+='<div class="card"><div class="row pad"><b style="font-size:17px">Mes demandes aux cuisiniers</b><span class="tag w">'+pendM()+' en attente</span></div>'+(mine.length?mine.map(myMRow).join(''):'<div class="pl mut">Aucune demande pour le moment.</div>')+'<button class="link" onclick="openM(\'mreq\')">Nouvelle demande →</button></div>';
+h+='<div class="card pad"><div class="row" style="justify-content:flex-start"><span class="ico">'+ic('heart')+'</span><b style="font-size:17px">Mes recommandations</b></div><div class="mut sm" style="margin-top:8px">Selon votre fiche santé · '+lu.kc+'</div><ul class="ul">'+lu.rc.map(function(x){return'<li>'+ic('check')+x+'</li>'}).join('')+'</ul></div>';
+return h+'</div></div>'}
+function subM(){var t=$('g3').value.trim();if(!t){$('g3').focus();return}var o={id:S.mnid++,p:'Lucas Martin',m:+$('g1').value,ty:$('g2').value,msg:t,st:'attente'};S.mreqs.push(o);U.mday=mById(o.m).d;save();U.modal=null;mrender();if(U.page!='meals')U.page='meals';r_()}
+function cookOverview(){var p=pendM(),t=S.meals.filter(function(x){return x.d==1}),na=PL.filter(function(x){return x.al.length}).length,h=head('Bonjour Camille 👩‍🍳',sub(),'<button class="btn" onclick="go(\'mreqs\')">'+ic('clock')+'Traiter les demandes</button>');
+h+='<div class="hero"><span class="chip">● Service en cours</span><h2>Bien manger, c’est déjà gagner.<br>Chaque assiette compte.</h2><p style="color:#c5d3ca;position:relative">Les fiches santé des joueurs vous aident à adapter chaque repas.</p><a onclick="go(\'chealth\')">Voir les fiches santé →</a>'+COURT+'</div>';
+h+='<div class="stats">'+stat('Repas aujourd’hui',z(t.length),'Petit-déjeuner, déjeuner, collation, dîner',0,'meal')+stat('Joueurs suivis','03','Fiches santé partagées par le staff',0,'users','background:#e4e9f0')+stat('Demandes à traiter',z(p),'Modifications demandées par les joueurs',0,'clock','background:var(--amber)')+stat('Allergies déclarées',na+' joueurs','À vérifier à chaque service',1,'alert','background:#f4e6e1')+'</div>';
+h+='<div class="two"><div><div class="card"><div class="row pad"><b style="font-size:17px">Service d’aujourd’hui</b><a class="mut sm" style="cursor:pointer" onclick="go(\'menus\')">Tous les menus ↗</a></div>'+t.map(function(m){return mealCard(m,'cook')}).join('')+'</div></div><div>';
+h+='<div class="card"><div class="row pad"><b style="font-size:17px">Points de vigilance</b><a class="mut sm" style="cursor:pointer" onclick="go(\'chealth\')">Fiches ↗</a></div>'+PL.map(function(x){return'<div class="pl" style="align-items:flex-start"><span class="av" style="width:44px;height:44px">'+x.i+'</span><div style="flex:1"><b>'+x.n+'</b> <span class="tag'+(x.s=='Vigilance'?' w':'')+'">'+x.s+'</span><div class="als">'+x.al.map(function(a){return'<span class="al hit">'+a+'</span>'}).join('')+'</div><div class="mut sm" style="margin-top:6px">'+x.rc[0]+'</div></div></div>'}).join('')+'</div>';
+h+='<div class="card"><div class="row pad"><b style="font-size:17px">Dernières demandes</b><a class="mut sm" style="cursor:pointer" onclick="go(\'mreqs\')">Tout voir ↗</a></div>'+S.mreqs.filter(function(q){return q.st=='attente'}).slice(0,3).map(function(q){var m=mById(q.m);return'<div class="pl"><span class="av">'+plBy(q.p).i+'</span><div style="flex:1;min-width:0"><b>'+esc(q.ty)+'</b><div class="mut sm">'+q.p+' · '+mLbl(m)+'</div></div></div>'}).join('')+(p?'':'<div class="pl mut">Aucune demande en attente.</div>')+'</div>';
+return h+'</div></div>'}
+function menus(){var l=S.meals.filter(function(x){return x.d==U.mday}),h=head('Menus du tournoi','Les repas servis aux joueurs, avec les allergènes et les adaptations prévues.','<button class="btn out" onclick="go(\'chealth\')">'+ic('heart')+'Fiches santé</button>');
+h+='<div class="two"><div><div class="card"><div class="row pad" style="padding-bottom:0"><b style="font-size:17px">Menus</b><span class="mut">décembre 2026</span></div>'+dbar(U.mday,'setMDay')+dlbl(U.mday,l.length,'repas').replace('repass','repas')+l.map(function(m){return mealCard(m,'cook')}).join('')+'</div></div><div>';
+h+='<div class="card"><div class="pad"><b style="font-size:17px">Joueurs à adapter ce jour</b><div class="mut sm">Repas contenant un allergène déclaré</div></div>'+PL.map(function(p){var c=l.filter(function(m){return hit(p,m).length});return'<div class="pl" style="align-items:flex-start"><span class="av">'+p.i+'</span><div style="flex:1"><b>'+p.n+'</b><div class="als">'+p.al.map(function(a){return'<span class="al hit">'+a+'</span>'}).join('')+'</div><div class="mut sm" style="margin-top:6px">'+(c.length?c.map(function(m){return m.k}).join(', '):'Aucun repas concerné')+'</div></div></div>'}).join('')+'</div>';
+return h+'</div></div>'}
+function mreqsP(){var l=S.mreqs,n={attente:0,validée:0,refusée:0},h;l.forEach(function(q){n[q.st]++});var f=l.filter(function(q){return U.tab=='toutes'||q.st==U.tab}).slice().reverse();
+h=head('Demandes des joueurs','Les demandes de modification de repas envoyées par les joueurs.','')+'<div class="banner"><span>'+ic('clock')+'</span><div><b>'+n.attente+' demande'+(n.attente>1?'s':'')+' en attente de votre réponse</b><div class="sm" style="margin-top:4px">Votre réponse est transmise au joueur. Une demande validée apparaît comme adaptation sur le repas concerné.</div></div></div>';
+h+='<div class="tabs">'+[['attente','En attente',n.attente],['validée','Validées',n.validée],['refusée','Refusées',n.refusée],['toutes','Toutes',l.length]].map(function(a){return'<button class="'+(U.tab==a[0]?'on':'')+'" onclick="tab(\''+a[0]+'\')">'+a[1]+'<i>'+a[2]+'</i></button>'}).join('')+'</div><div class="card">';
+h+=f.length?f.map(function(q){var p=plBy(q.p),m=mById(q.m);return'<div class="pl" style="align-items:flex-start;flex-wrap:wrap"><span class="av" style="width:44px;height:44px">'+p.i+'</span><div style="flex:1;min-width:260px"><b style="font-size:16px">'+esc(q.ty)+'</b> '+stTag(q.st)+'<div class="mut" style="margin:3px 0 8px">'+esc(q.p)+' · '+mLbl(m)+'</div><div class="quote">« '+esc(q.msg)+' »</div><div class="als" style="margin-top:8px"><span class="mut sm">Allergies :</span>'+p.al.map(function(a){return'<span class="al hit">'+a+'</span>'}).join('')+'</div>'+(q.rep?'<div class="note'+(q.st=='refusée'?' r':'')+'">'+ic('chef')+'<span><b>Votre réponse</b> · '+esc(q.rep)+'</span></div>':'')+'</div>'+(q.st=='attente'?'<div class="rp"><input id="rp'+q.id+'" placeholder="Réponse au joueur (facultatif)"><div class="row"><button class="btn red sm" onclick="decM('+q.id+',\'refusée\')">'+ic('x')+'Refuser</button><button class="btn sm" onclick="decM('+q.id+',\'validée\')">'+ic('check')+'Valider</button></div></div>':'')+'</div>'}).join(''):'<div class="pl mut" style="justify-content:center">Aucune demande.</div>';
+return h+'</div>'}
+function decM(id,st){var i=$('rp'+id),r=i&&i.value.trim();S.mreqs.forEach(function(q){if(q.id==id){q.st=st;q.rep=r||(st=='validée'?'C’est noté, votre repas sera adapté.':'Désolé, ce n’est pas possible pour ce service.')}});save();r_()}
+function chealth(){return head('Santé & allergies','Adaptez chaque assiette à l’état de forme des joueurs.','<button class="btn out" onclick="go(\'menus\')">'+ic('meal')+'Menus du tournoi</button>')+'<div class="banner"><span>'+ic('heart')+'</span><div><b>Informations partagées par le staff médical</b><div class="sm" style="margin-top:4px">Les recommandations sont mises à jour selon l’état de santé de chaque joueur. Données confidentielles, réservées à l’équipe cuisine.</div></div></div><div class="grid3">'+PL.map(function(p,i){return'<div class="card pc"><span class="av" style="'+(i==1?'background:#eadfd0':i==2?'background:#e4e4ee':'')+'">'+p.i+'</span><h3>'+p.n+'</h3><div class="mut sm">'+p.r+'</div><p><span class="tag'+(p.s=='Vigilance'?' w':'')+'">'+p.s+'</span></p><p class="mut">'+p.t+'</p><div class="hd">'+hdet(p)+'</div></div>'}).join('')+'</div>'}
+var DEMO={player:{e:'lucas.martin@atpopen.fr',pw:'tennis2026'},coach:{e:'thomas.laurent@atpopen.fr',pw:'tennis2026'},cook:{e:'camille.bernard@atpopen.fr',pw:'tennis2026'}},LG={role:'player',err:''};
+function sess(){try{return localStorage.getItem('atp_sess')}catch(e){return null}}
+function lgRole(r){LG.role=r;LG.err='';lrender();var e=$('le');if(e){e.value=DEMO[r].e;$('lp').value=DEMO[r].pw}}
+function lgFill(r){lgRole(r)}
+function lgPw(b){var i=$('lp');i.type=i.type=='password'?'text':'password';b.textContent=i.type=='password'?'Afficher':'Masquer'}
+function login(ev){if(ev)ev.preventDefault();var e=$('le').value.trim().toLowerCase(),p=$('lp').value,r=null;
+for(var k in DEMO)if(DEMO[k].e==e&&DEMO[k].pw==p)r=k;
+if(!e||!p){LG.err='Veuillez saisir votre e-mail et votre mot de passe.'}else if(!r){LG.err='Identifiants incorrects. Utilisez l’un des comptes de démonstration ci-dessous.'}
+if(!r){var x=$('lerr');if(x)x.textContent=LG.err;return false}
+try{localStorage.setItem('atp_sess',r)}catch(_){}enter(r);return false}
+function enter(r){U.role=r;U.mday=1;document.body.className=r;U.page='overview';U.tab='attente';U.modal=null;$('login').style.display='none';$('app').style.display='';$('bn').style.display='';r_();scrollTo(0,0)}
+function logout(){try{localStorage.removeItem('atp_sess')}catch(_){}U.modal=null;mrender();document.body.className='';LG.role=U.role=='cook'&&innerWidth<900?'player':U.role;LG.err='';$('app').style.display='none';$('bn').style.display='none';$('login').style.display='';lrender();scrollTo(0,0)}
+function lrender(){var r=LG.role,ev=$('le')?$('le').value:DEMO[r].e,pv=$('lp')?$('lp').value:DEMO[r].pw;
+$('login').innerHTML='<div class="lg-hero"><div class="logo"><i>🎾</i><div><b>ATP OPEN</b><small>TOURNAMENT MANAGER</small></div></div><h2>Le tournoi commence<br>par une bonne organisation.</h2><p>Connectez-vous pour retrouver votre planning, vos activités et vos demandes.</p><div class="lg-feat"><div><span>'+ic('cal')+'</span>Planning du tournoi en temps réel</div><div><span>'+ic('clock')+'</span>Demandes d’activités et validations</div><div><span>'+ic('heart')+'</span>Suivi santé de l’équipe</div><div><span>'+ic('meal')+'</span>Repas adaptés à chaque joueur</div></div>'+COURT+'</div>'+
+'<div class="lg-body"><form class="lg-card" onsubmit="return login(event)" autocomplete="on"><div class="eyebrow">Édition 2026 · Portail de connexion</div><h1>Bienvenue 👋</h1><div class="sub">Choisissez votre profil pour accéder à votre espace.</div>'+
+'<div class="roles" role="radiogroup" aria-label="Profil"><button type="button" role="radio" aria-checked="'+(r=='player')+'" class="'+(r=='player'?'on':'')+'" onclick="lgRole(\'player\')"><span class="ico">'+ic('user')+'</span><b>Joueur</b><small>Mon programme et mes demandes</small></button><button type="button" role="radio" aria-checked="'+(r=='coach')+'" class="'+(r=='coach'?'on':'')+'" onclick="lgRole(\'coach\')"><span class="ico">'+ic('board')+'</span><b>Entraîneur</b><small>Mon équipe et les validations</small></button><button type="button" role="radio" aria-checked="'+(r=='cook')+'" class="desk-only '+(r=='cook'?'on':'')+'" onclick="lgRole(\'cook\')"><span class="ico">'+ic('chef')+'</span><b>Cuisinier</b><small>Menus, santé et allergies</small></button></div>'+
+'<label for="le">Adresse e-mail</label><input id="le" type="email" inputmode="email" autocomplete="username" value="'+esc(ev)+'" placeholder="prenom.nom@atpopen.fr">'+
+'<label for="lp">Mot de passe</label><div class="pw"><input id="lp" type="password" autocomplete="current-password" value="'+esc(pv)+'" style="padding-right:80px"><button type="button" onclick="lgPw(this)">Afficher</button></div>'+
+'<div class="lg-err" id="lerr" role="alert">'+esc(LG.err)+'</div><button class="btn" type="submit">Se connecter en tant que '+(r=='coach'?'entraîneur':r=='cook'?'cuisinier':'joueur')+' '+ic('arr')+'</button>'+
+'<div class="demo"><b>Comptes de démonstration</b> <span class="mut">· mot de passe : tennis2026</span><button type="button" onclick="lgFill(\'player\')"><b>Lucas Martin · Joueur</b><span>'+DEMO.player.e+'</span></button><button type="button" onclick="lgFill(\'coach\')"><b>Thomas Laurent · Entraîneur</b><span>'+DEMO.coach.e+'</span></button><button type="button" class="desk-only" onclick="lgFill(\'cook\')"><b>Camille Bernard · Cuisinière</b><span>'+DEMO.cook.e+'</span></button></div></form></div>'}
+(function(){var r=sess();if(r=='coach'||r=='player')enter(r);else{$('app').style.display='none';$('bn').style.display='none';$('login').style.display='';lrender()}})();
+</script>
+</body>
+</html>
